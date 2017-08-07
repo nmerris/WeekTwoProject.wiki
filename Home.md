@@ -5,7 +5,14 @@ This app works in both English and Spanish.  The default language is US English.
 A very simple home page allows a user to add a new resume, or view a list of all resumes currently in the db. 
  Form fields are: first and last name, email, organization, and start and end dates.  The user must enter a first and last name, and a start date. If any form data is invalid, an error message is shown (in the appropriate language).  If an email is entered, it will be validated, otherwise it may be empty.  The start date is always validated, for both null and correct format (MM/DD/YYYY).  If no end date is entered, it is assumed that the applicant of the resume is currently employed at that job.  After successfully entering resume detail info, the employment duration (in days) is calculated in MainController.java, displayed in a confirmation page, added to the Resume model object in question, and finally it is all saved to a Mysql database.
 
+## Requirements to run
+* Mysql server on you local machine with a database named _resumedb_
 
+A new table is created every time this app is run, so that it doesn't crash the first time.
+To persist the data, comment out the following line in application.properties file: 
+`spring.jpa.hibernate.ddl-auto=create`
+and remove the comment from this line:
+`spring.jpa.hibernate.ddl-auto=none`
 
 ## Technologies used
 * Java
